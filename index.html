@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUNIMATU - Cek Indeks Massa Tubuh</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #4A9FD4;
+    --primary-dark: #2D7EAB;
+    --primary-light: #A8D4EF;
+    --primary-pale: #E8F5FF;
+    --accent: #5BC4BF;
+    --accent-light: #B2E8E6;
+    --white: #FFFFFF;
+    --gray-50: #F8FBFF;
+    --gray-100: #EEF4FA;
+    --gray-200: #D6E8F5;
+    --gray-400: #8BAFC8;
+    --gray-600: #5A7A92;
+    --gray-800: #2C4A5E;
+    --text: #2C3E50;
+    --text-light: #637889;
+    --success: #4CAF8A;
+    --warning: #F4A83A;
+    --danger: #E05A5A;
+    --purple: #8B7FD4;
+    --shadow-sm: 0 2px 8px rgba(74,159,212,0.12);
+    --shadow-md: 0 4px 20px rgba(74,159,212,0.18);
+    --shadow-lg: 0 8px 40px rgba(74,159,212,0.22);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--gray-50);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+ 
+  /* ====== PAGES ====== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+ 
+  /* ====== AUTH PAGES ====== */
+  .auth-wrap {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #E8F5FF 0%, #ffffff 40%, #B2E8E6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-wrap::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(74,159,212,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+  .auth-wrap::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(91,196,191,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    border-radius: 50%;
+  }
+  .auth-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.5s ease;
+  }
+  .auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    justify-content: center;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(74,159,212,0.35);
+  }
+  .logo-icon svg { width: 30px; height: 30px; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--gray-400);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .auth-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .auth-subtitle {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--gray-50);
+    transition: all 0.25s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(74,159,212,0.12);
+  }
+  .input-group { position: relative; }
+  .input-icon {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    font-size: 16px;
+  }
+  .input-group .form-input { padding-left: 42px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    width: 100%;
+    box-shadow: 0 4px 16px rgba(74,159,212,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74,159,212,0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .auth-divider {
+    text-align: center;
+    margin: 18px 0;
+    font-size: 13px;
+    color: var(--text-light);
+    position: relative;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%; width: calc(50% - 24px);
+    height: 1px;
+    background: var(--gray-200);
+  }
+  .auth-divider::before { left: 0; }
+  .auth-divider::after { right: 0; }
+  .auth-link {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 16px;
+  }
+  .auth-link a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .auth-link a:hover { text-decoration: underline; }
+  .error-msg {
+    background: #FFF0F0;
+    border: 1px solid #FFCDD2;
+    color: var(--danger);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+ 
+  /* ====== MAIN APP ====== */
+  .app-wrap {
+    display: flex;
+    min-height: 100vh;
+  }
+ 
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    background: white;
+    box-shadow: 2px 0 20px rgba(74,159,212,0.1);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-logo {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sidebar-logo .logo-name { font-size: 20px; }
+  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+  .nav-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray-400);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 12px 6px;
+    margin-top: 8px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+    transition: all 0.2s;
+    margin-bottom: 2px;
+    user-select: none;
+  }
+  .nav-item:hover { background: var(--primary-pale); color: var(--primary); }
+  .nav-item.active { background: linear-gradient(135deg, var(--primary-pale), #DCF0FF); color: var(--primary-dark); font-weight: 700; }
+  .nav-item .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-pale);
+    cursor: pointer;
+  }
+  .user-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 600; color: var(--gray-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { font-size: 11px; color: var(--gray-400); }
+  .logout-btn {
+    background: none;
+    border: none;
+    color: var(--gray-400);
+    cursor: pointer;
+    padding: 4px;
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+  .logout-btn:hover { color: var(--danger); }
+ 
+  /* MOBILE HEADER */
+  .mobile-header {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    z-index: 99;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .hamburger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    color: var(--primary-dark);
+    font-size: 22px;
+  }
+  .mobile-logo-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+  }
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 99;
+  }
+  .sidebar-overlay.active { display: block; }
+ 
+  /* MAIN CONTENT */
+  .main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 32px;
+    min-height: 100vh;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+ 
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 28px; }
+  .page-header h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+  .page-header p { font-size: 14px; color: var(--text-light); }
+ 
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+ 
+  /* DASHBOARD STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .stat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .stat-icon.blue { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+  .stat-icon.teal { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+  .stat-icon.green { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+  .stat-icon.orange { background: linear-gradient(135deg, #FFF8E1, #FFECB3); }
+  .stat-value {
+    font-family: 'Nunito', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gray-800);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--text-light); margin-top: 3px; font-weight: 500; }
+ 
+  /* BMI GAUGE */
+  .bmi-gauge-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .gauge-svg { width: 200px; height: 110px; overflow: visible; }
+  .bmi-value-display {
+    font-family: 'Nunito', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    line-height: 1;
+    text-align: center;
+  }
+  .bmi-category-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+ 
+  /* IMT CALCULATOR */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .input-number-wrap { position: relative; }
+  .input-unit {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+  }
+  .radio-group { display: flex; gap: 10px; margin-bottom: 16px; }
+  .radio-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .radio-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-pale);
+    color: var(--primary-dark);
+  }
+  .result-card {
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    margin-top: 20px;
+    display: none;
+  }
+  .result-card.show { display: block; animation: slideUp 0.4s ease; }
+ 
+  /* BMI SCALE BAR */
+  .bmi-scale {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 12px;
+    margin: 16px 0 8px;
+  }
+  .scale-seg { flex: 1; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-light); }
+ 
+  /* HISTORY TABLE */
+  .history-table { width: 100%; border-collapse: collapse; }
+  .history-table th {
+    background: var(--gray-100);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .history-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .history-table tr:last-child td { border-bottom: none; }
+  .history-table tr:hover td { background: var(--primary-pale); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-normal { background: #E8F5E9; color: #2E7D32; }
+  .badge-underweight { background: #E3F2FD; color: #1565C0; }
+  .badge-overweight { background: #FFF8E1; color: #F57F17; }
+  .badge-obese { background: #FFEBEE; color: #C62828; }
+ 
+  /* PROGRESS CHART */
+  .chart-wrap {
+    position: relative;
+    height: 200px;
+    margin-top: 8px;
+  }
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 160px;
+    padding: 0 8px;
+    border-bottom: 2px solid var(--gray-200);
+    position: relative;
+  }
+  .chart-bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .chart-bar {
+    width: 100%;
+    max-width: 40px;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    cursor: pointer;
+  }
+  .chart-bar:hover { filter: brightness(1.1); }
+  .chart-bar-val {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: 2px;
+  }
+  .chart-label {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 4px;
+    text-align: center;
+  }
+ 
+  /* EDUKASI */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .edu-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .edu-card-header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  .edu-card-body { padding: 16px; }
+  .edu-card-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: var(--gray-800); margin-bottom: 6px; }
+  .edu-card-text { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+  .edu-detail { display: none; }
+  .edu-detail.active { display: block; animation: fadeIn 0.3s ease; }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+ 
+  /* WELCOME BANNER */
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .welcome-banner::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -60px; right: 60px;
+  }
+  .welcome-banner::after {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -30px; right: 20px;
+  }
+  .welcome-text h2 { font-family: 'Nunito', sans-serif; font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  .welcome-text p { font-size: 14px; opacity: 0.85; }
+  .welcome-emoji { font-size: 60px; position: relative; z-index: 1; }
+ 
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-light);
+  }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+ 
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+ 
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--gray-800);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 999;
+    display: none;
+    animation: slideUp 0.3s ease;
+  }
+  .toast.show { display: block; }
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+ 
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--gray-100); margin: 20px 0; }
+ 
+  /* INFO BOXES */
+  .info-box {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .info-box.blue { background: var(--primary-pale); border-left: 3px solid var(--primary); }
+  .info-box.green { background: #F0FBF6; border-left: 3px solid var(--success); }
+  .info-box.orange { background: #FFF9F0; border-left: 3px solid var(--warning); }
+  .info-box.red { background: #FFF2F2; border-left: 3px solid var(--danger); }
+  .info-box-icon { font-size: 18px; flex-shrink: 0; }
+  .info-box-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .info-box-text strong { font-weight: 700; }
+ 
+  /* GRID UTILS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+ 
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .mobile-header { display: flex; }
+    .main-content { margin-left: 0; padding: 80px 16px 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .welcome-emoji { display: none; }
+    .page-header h1 { font-size: 22px; }
+    .auth-card { padding: 28px 20px; }
+    .history-table { font-size: 12px; }
+    .history-table th, .history-table td { padding: 8px 10px; }
+  }
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+ 
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+ 
+  /* Number input arrows */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { opacity: 1; }
+ 
+  .bmi-tip { font-size: 13px; color: var(--text-light); text-align: center; margin-top: 6px; }
+ 
+  .progress-line {
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 1s ease;
+  }
+ 
+  /* Table scroll on mobile */
+  .table-responsive { overflow-x: auto; }
+ 
+  select.form-input { cursor: pointer; }
+ 
+  .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .gender-btn {
+    padding: 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .gender-btn .g-icon { font-size: 28px; margin-bottom: 6px; }
+  .gender-btn .g-label { font-size: 13px; font-weight: 600; color: var(--text-light); }
+  .gender-btn.selected { border-color: var(--primary); background: var(--primary-pale); }
+  .gender-btn.selected .g-label { color: var(--primary-dark); }
+ 
+  .tip-list { list-style: none; }
+  .tip-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .tip-list li:last-child { border-bottom: none; }
+  .tip-list li .tip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage" class="page active">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">TUNIMATU</span>
+          <span class="logo-sub">Tumbuh Sehat Bersama</span>
+        </div>
+      </div>
+ 
+      <h2 class="auth-title">Selamat Datang! 👋</h2>
+      <p class="auth-subtitle">Masuk ke akun TUNIMATU Anda</p>
+ 
+      <div id="loginError" class="error-msg">❌ Email atau password salah.</div>
+ 
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-icon">📧</span>
+          <input type="email" class="form-input" id="loginEmail" placeholder="nama@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" id="loginPassword" placeholder="Masukkan password">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">Masuk ke Akun</button>
+ 
+      <div class="auth-link">
+        Belum punya akun? <a href="#" onclick="showPage('registerPage')">Daftar di sini</a>
+      </div>
+ 
+      <div class="divider"></div>
+      <div style="background:var(--primary-pale); border-radius:8px; padding:12px; font-size:12px; color:var(--text-light); text-align:center;">
+        💡 <strong>Demo:</strong> Email: <code>demo@tunimatu.com</code> | Password: <code>demo123</code>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== REGISTER PAGE ===== -->
+<div id="registerPage" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">TUNIMATU</span>
+          <span class="logo-sub">Tumbuh Sehat Bersama</span>
+        </div>
+      </div>
+ 
+      <h2 class="auth-title">Buat Akun Baru 🌟</h2>
+      <p class="auth-subtitle">Bergabung dan mulai pantau kesehatanmu</p>
+ 
+      <div id="registerError" class="error-msg"></div>
+ 
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap</label>
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" class="form-input" id="regName" placeholder="Nama kamu">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-icon">📧</span>
+          <input type="email" class="form-input" id="regEmail" placeholder="nama@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" id="regPassword" placeholder="Min. 6 karakter">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Konfirmasi Password</label>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" class="form-input" id="regPassword2" placeholder="Ulangi password">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="doRegister()">Buat Akun</button>
+ 
+      <div class="auth-link" style="margin-top:14px;">
+        Sudah punya akun? <a href="#" onclick="showPage('loginPage')">Masuk di sini</a>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ===== MAIN APP ===== -->
+<div id="appPage" class="page">
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="mobile-logo-name">TUNIMATU</div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+ 
+  <div class="app-wrap">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon" style="width:42px;height:42px;border-radius:11px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;">
+            <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name" style="font-size:18px;">TUNIMATU</span>
+          <span class="logo-sub">Tumbuh Sehat Bersama</span>
+        </div>
+      </div>
+ 
+      <div class="sidebar-nav">
+        <div class="nav-section-title">Menu Utama</div>
+        <div class="nav-item active" onclick="showSection('home')">
+          <span class="nav-icon">🏠</span> Beranda
+        </div>
+        <div class="nav-item" onclick="showSection('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-item" onclick="showSection('kalkulator')">
+          <span class="nav-icon">⚖️</span> Kalkulator IMT
+        </div>
+        <div class="nav-item" onclick="showSection('hasil')">
+          <span class="nav-icon">📋</span> Hasil & Riwayat
+        </div>
+        <div class="nav-item" onclick="showSection('edukasi')">
+          <span class="nav-icon">📚</span> Edukasi IMT
+        </div>
+      </div>
+ 
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebarAvatar">D</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarName">Demo User</div>
+            <div class="user-role">Pengguna Aktif</div>
+          </div>
+          <button class="logout-btn" onclick="doLogout()" title="Keluar">🚪</button>
+        </div>
+      </div>
+    </nav>
+ 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+ 
+      <!-- ===== HOME ===== -->
+      <div id="homeSection" class="section active">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Halo, <span id="welcomeName">Demo</span>! 👋</h2>
+            <p>Pantau kesehatanmu hari ini. Yuk cek IMT kamu!</p>
+          </div>
+          <div class="welcome-emoji">🌿</div>
+        </div>
+ 
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">⚖️</div>
+            <div>
+              <div class="stat-value" id="lastBmiVal">—</div>
+              <div class="stat-label">IMT Terakhir</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon teal">📅</div>
+            <div>
+              <div class="stat-value" id="totalCheckVal">0</div>
+              <div class="stat-label">Total Pengecekan</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div>
+              <div class="stat-value" id="statusVal">—</div>
+              <div class="stat-label">Status Terakhir</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">🎯</div>
+            <div>
+              <div class="stat-value" id="idealWeightVal">—</div>
+              <div class="stat-label">Berat Ideal (kg)</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">💡 Tips Hari Ini</div>
+            <ul class="tip-list">
+              <li><span class="tip-dot"></span>Minum 8 gelas air putih per hari untuk menjaga hidrasi tubuh.</li>
+              <li><span class="tip-dot"></span>Lakukan aktivitas fisik minimal 30 menit setiap hari.</li>
+              <li><span class="tip-dot"></span>Konsumsi sayur dan buah setiap kali makan.</li>
+              <li><span class="tip-dot"></span>Tidur cukup 7-8 jam malam hari untuk pemulihan tubuh.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">📌 Akses Cepat</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-primary" onclick="showSection('kalkulator')" style="justify-content:flex-start;gap:10px;">
+                ⚖️ Cek IMT Sekarang
+              </button>
+              <button class="btn" style="background:var(--primary-pale);color:var(--primary-dark);justify-content:flex-start;gap:10px;" onclick="showSection('hasil')">
+                📋 Lihat Riwayat
+              </button>
+              <button class="btn" style="background:var(--accent-light);color:#1a7a78;justify-content:flex-start;gap:10px;" onclick="showSection('edukasi')">
+                📚 Belajar tentang IMT
+              </button>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="card">
+          <div class="card-title">📊 Skala IMT</div>
+          <div class="bmi-scale">
+            <div class="scale-seg" style="background:#5B9BD5;"></div>
+            <div class="scale-seg" style="background:#4CAF8A;"></div>
+            <div class="scale-seg" style="background:#F4A83A;"></div>
+            <div class="scale-seg" style="background:#E05A5A;"></div>
+          </div>
+          <div class="scale-labels">
+            <span>Kurus<br>&lt;18.5</span>
+            <span>Normal<br>18.5–24.9</span>
+            <span>Gemuk<br>25–29.9</span>
+            <span>Obesitas<br>≥30</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ===== DASHBOARD ===== -->
+      <div id="dashboardSection" class="section">
+        <div class="page-header">
+          <h1>📊 Dashboard Kesehatan</h1>
+          <p>Ringkasan dan visualisasi data IMT kamu</p>
+        </div>
+ 
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">📈</div>
+            <div>
+              <div class="stat-value" id="dashBmi">—</div>
+              <div class="stat-label">IMT Saat Ini</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">📏</div>
+            <div>
+              <div class="stat-value" id="dashHeight">—</div>
+              <div class="stat-label">Tinggi Badan (cm)</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon teal">⚖️</div>
+            <div>
+              <div class="stat-value" id="dashWeight">—</div>
+              <div class="stat-label">Berat Badan (kg)</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">🔢</div>
+            <div>
+              <div class="stat-value" id="dashCount">0</div>
+              <div class="stat-label">Total Pengecekan</div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🎯 Visualisasi IMT</div>
+            <div class="bmi-gauge-wrap" id="dashGauge">
+              <div style="text-align:center;padding:20px;color:var(--text-light);font-size:13px;">
+                Belum ada data IMT.<br>Silakan lakukan pengecekan dulu.
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📉 Tren IMT</div>
+            <div id="trendChart">
+              <div class="empty-state">
+                <div class="empty-icon">📉</div>
+                <p>Lakukan minimal 2 pengecekan<br>untuk melihat tren</p>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="card">
+          <div class="card-title">🗓️ Riwayat Pengecekan Terbaru</div>
+          <div id="dashHistory">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p>Belum ada riwayat pengecekan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ===== KALKULATOR IMT ===== -->
+      <div id="kalkulatorSection" class="section">
+        <div class="page-header">
+          <h1>⚖️ Kalkulator IMT</h1>
+          <p>Hitung Indeks Massa Tubuh kamu dengan mudah</p>
+        </div>
+ 
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📝 Input Data</div>
+ 
+            <div class="form-group">
+              <label class="form-label">Jenis Kelamin</label>
+              <div class="gender-grid">
+                <div class="gender-btn selected" id="genderMale" onclick="selectGender('male')">
+                  <div class="g-icon">👨</div>
+                  <div class="g-label">Laki-laki</div>
+                </div>
+                <div class="gender-btn" id="genderFemale" onclick="selectGender('female')">
+                  <div class="g-icon">👩</div>
+                  <div class="g-label">Perempuan</div>
+                </div>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label">Usia</label>
+              <div class="input-number-wrap">
+                <input type="number" class="form-input" id="calcAge" placeholder="Masukkan usia" min="5" max="120">
+                <span class="input-unit">tahun</span>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label">Tinggi Badan</label>
+              <div class="input-number-wrap">
+                <input type="number" class="form-input" id="calcHeight" placeholder="Contoh: 165" min="100" max="250">
+                <span class="input-unit">cm</span>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label">Berat Badan</label>
+              <div class="input-number-wrap">
+                <input type="number" class="form-input" id="calcWeight" placeholder="Contoh: 60" min="20" max="300" step="0.1">
+                <span class="input-unit">kg</span>
+              </div>
+            </div>
+ 
+            <button class="btn btn-primary" onclick="calculateIMT()" style="margin-top:8px;">
+              ⚖️ Hitung IMT
+            </button>
+          </div>
+ 
+          <div>
+            <div class="card" id="resultCard" style="display:none;">
+              <div class="card-title">✅ Hasil IMT Kamu</div>
+ 
+              <div id="resultGauge" class="bmi-gauge-wrap" style="margin-bottom:16px;"></div>
+ 
+              <div class="divider"></div>
+ 
+              <div id="resultDetails"></div>
+ 
+              <button class="btn" style="background:var(--primary-pale);color:var(--primary-dark);width:100%;margin-top:16px;" onclick="saveHistory()">
+                💾 Simpan ke Riwayat
+              </button>
+            </div>
+ 
+            <div class="card" id="noResultCard">
+              <div class="empty-state">
+                <div class="empty-icon">⚖️</div>
+                <p>Isi data di sebelah kiri<br>dan klik <strong>Hitung IMT</strong></p>
+              </div>
+            </div>
+ 
+            <div class="card">
+              <div class="card-title">ℹ️ Rumus IMT</div>
+              <div style="text-align:center;padding:12px;background:var(--primary-pale);border-radius:var(--radius-sm);margin-bottom:12px;">
+                <div style="font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;color:var(--primary-dark);">IMT = BB ÷ (TB × TB)</div>
+                <div style="font-size:12px;color:var(--text-light);margin-top:4px;">BB dalam kg, TB dalam meter</div>
+              </div>
+              <div class="bmi-scale">
+                <div class="scale-seg" style="background:#5B9BD5;"></div>
+                <div class="scale-seg" style="background:#4CAF8A;"></div>
+                <div class="scale-seg" style="background:#F4A83A;"></div>
+                <div class="scale-seg" style="background:#E05A5A;"></div>
+              </div>
+              <div class="scale-labels">
+                <span>Kurus<br>&lt;18.5</span>
+                <span>Normal<br>18.5–24.9</span>
+                <span>Gemuk<br>25–29.9</span>
+                <span>Obes<br>≥30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ===== HASIL & RIWAYAT ===== -->
+      <div id="hasilSection" class="section">
+        <div class="page-header">
+          <h1>📋 Hasil & Riwayat</h1>
+          <p>Semua catatan pengecekan IMT kamu</p>
+        </div>
+ 
+        <div class="card">
+          <div class="card-title">📈 Grafik Progres IMT</div>
+          <div id="progressChart">
+            <div class="empty-state">
+              <div class="empty-icon">📈</div>
+              <p>Belum ada data untuk ditampilkan</p>
+            </div>
+          </div>
+        </div>
+ 
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div class="card-title" style="margin-bottom:0;">📝 Riwayat Pengecekan</div>
+            <button class="btn" style="background:var(--primary-pale);color:var(--primary-dark);padding:8px 14px;font-size:12px;" onclick="clearHistory()">
+              🗑️ Hapus Semua
+            </button>
+          </div>
+          <div class="table-responsive" id="historyTable">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p>Belum ada riwayat pengecekan.<br>Coba kalkulator IMT dulu!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ===== EDUKASI ===== -->
+      <div id="edukasiSection" class="section">
+        <div class="page-header">
+          <h1>📚 Edukasi IMT</h1>
+          <p>Pelajari lebih dalam tentang Indeks Massa Tubuh</p>
+        </div>
+ 
+        <div id="eduList">
+          <div class="edu-grid">
+            <div class="edu-card" onclick="showEdu(0)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">🤔</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">Apa itu IMT?</div>
+                <div class="edu-card-text">Mengenal dasar Indeks Massa Tubuh, cara menghitung, dan manfaatnya bagi kesehatan.</div>
+              </div>
+            </div>
+            <div class="edu-card" onclick="showEdu(1)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">📊</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">Kategori IMT</div>
+                <div class="edu-card-text">Memahami kategori berat badan: kurus, normal, kelebihan berat badan, dan obesitas.</div>
+              </div>
+            </div>
+            <div class="edu-card" onclick="showEdu(2)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);">⚠️</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">Risiko & Bahaya</div>
+                <div class="edu-card-text">Risiko kesehatan yang dapat terjadi akibat berat badan tidak ideal.</div>
+              </div>
+            </div>
+            <div class="edu-card" onclick="showEdu(3)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7);">💪</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">Tips Menjaga BB Ideal</div>
+                <div class="edu-card-text">Panduan praktis menjaga berat badan agar tetap dalam rentang normal.</div>
+              </div>
+            </div>
+            <div class="edu-card" onclick="showEdu(4)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#E0F7FA,#B2EBF2);">🍎</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">Gizi & Nutrisi Seimbang</div>
+                <div class="edu-card-text">Panduan gizi seimbang untuk mendukung berat badan yang sehat.</div>
+              </div>
+            </div>
+            <div class="edu-card" onclick="showEdu(5)">
+              <div class="edu-card-header" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0);">👶</div>
+              <div class="edu-card-body">
+                <div class="edu-card-title">IMT pada Anak & Remaja</div>
+                <div class="edu-card-text">Perbedaan perhitungan IMT pada anak-anak dibandingkan dewasa.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- EDU DETAIL VIEWS -->
+        <div id="eduDetail" style="display:none;">
+          <button class="back-btn" onclick="hideEdu()">← Kembali ke Edukasi</button>
+          <div id="eduDetailContent"></div>
+        </div>
+      </div>
+ 
+    </main>
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+ 
+<script>
+// ===== STATE =====
+let currentUser = null;
+let selectedGender = 'male';
+let lastCalcResult = null;
+ 
+const DEMO_USER = { name: 'Demo User', email: 'demo@tunimatu.com', password: 'demo123' };
+const STORAGE_KEY = 'tunimatu_data';
+ 
+function getData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { users: [DEMO_USER], history: {} }; }
+  catch { return { users: [DEMO_USER], history: {} }; }
+}
+function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+ 
+// ===== PAGES =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+ 
+// ===== AUTH =====
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  const data = getData();
+  const user = data.users.find(u => u.email === email && u.password === pw);
+  if (!user) {
+    document.getElementById('loginError').style.display = 'block';
+    return;
+  }
+  document.getElementById('loginError').style.display = 'none';
+  currentUser = user;
+  initApp();
+  showPage('appPage');
+}
+ 
+function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pw = document.getElementById('regPassword').value;
+  const pw2 = document.getElementById('regPassword2').value;
+  const errEl = document.getElementById('registerError');
+ 
+  if (!name || !email || !pw) { errEl.textContent = '❌ Semua field wajib diisi.'; errEl.style.display = 'block'; return; }
+  if (pw.length < 6) { errEl.textContent = '❌ Password minimal 6 karakter.'; errEl.style.display = 'block'; return; }
+  if (pw !== pw2) { errEl.textContent = '❌ Password tidak cocok.'; errEl.style.display = 'block'; return; }
+ 
+  const data = getData();
+  if (data.users.find(u => u.email === email)) { errEl.textContent = '❌ Email sudah terdaftar.'; errEl.style.display = 'block'; return; }
+ 
+  errEl.style.display = 'none';
+  data.users.push({ name, email, password: pw });
+  saveData(data);
+ 
+  showToast('✅ Akun berhasil dibuat! Silakan login.', 'success');
+  showPage('loginPage');
+}
+ 
+function doLogout() {
+  currentUser = null;
+  showPage('loginPage');
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+  showToast('Berhasil keluar.', '');
+}
+ 
+// ===== APP INIT =====
+function initApp() {
+  const n = currentUser.name.split(' ')[0];
+  document.getElementById('welcomeName').textContent = n;
+  document.getElementById('sidebarName').textContent = currentUser.name;
+  document.getElementById('sidebarAvatar').textContent = currentUser.name[0].toUpperCase();
+  updateHomeStats();
+  renderDashboard();
+  renderHistory();
+  showSection('home');
+}
+ 
+// ===== SIDEBAR / SECTIONS =====
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+}
+ 
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id + 'Section').classList.add('active');
+ 
+  const map = { home: 0, dashboard: 1, kalkulator: 2, hasil: 3, edukasi: 4 };
+  const items = document.querySelectorAll('.nav-item');
+  if (items[map[id]]) items[map[id]].classList.add('active');
+ 
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'hasil') renderHistory();
+ 
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+  }
+}
+ 
+// ===== GENDER =====
+function selectGender(g) {
+  selectedGender = g;
+  document.getElementById('genderMale').classList.toggle('selected', g === 'male');
+  document.getElementById('genderFemale').classList.toggle('selected', g === 'female');
+}
+ 
+// ===== CALCULATE =====
+function calculateIMT() {
+  const height = parseFloat(document.getElementById('calcHeight').value);
+  const weight = parseFloat(document.getElementById('calcWeight').value);
+  const age = parseInt(document.getElementById('calcAge').value);
+ 
+  if (!height || !weight || !age) { showToast('❌ Lengkapi semua data terlebih dahulu.', 'error'); return; }
+  if (height < 100 || height > 250) { showToast('❌ Tinggi badan tidak valid.', 'error'); return; }
+  if (weight < 20 || weight > 300) { showToast('❌ Berat badan tidak valid.', 'error'); return; }
+ 
+  const h = height / 100;
+  const bmi = weight / (h * h);
+  const bmiR = Math.round(bmi * 10) / 10;
+ 
+  const cat = getCategory(bmiR);
+  const idealMin = Math.round(18.5 * h * h * 10) / 10;
+  const idealMax = Math.round(24.9 * h * h * 10) / 10;
+ 
+  lastCalcResult = { bmi: bmiR, height, weight, age, gender: selectedGender, category: cat.name, date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) };
+ 
+  document.getElementById('noResultCard').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'block';
+ 
+  // Gauge
+  document.getElementById('resultGauge').innerHTML = buildGauge(bmiR, cat);
+ 
+  // Details
+  document.getElementById('resultDetails').innerHTML = `
+    <div class="info-box ${cat.box}">
+      <span class="info-box-icon">${cat.icon}</span>
+      <div class="info-box-text"><strong>${cat.name}</strong> — ${cat.desc}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div style="background:var(--gray-50);border-radius:8px;padding:12px;text-align:center;">
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:4px;">Berat Ideal</div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--primary-dark);font-size:16px;">${idealMin}–${idealMax} kg</div>
+      </div>
+      <div style="background:var(--gray-50);border-radius:8px;padding:12px;text-align:center;">
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:4px;">IMT Kamu</div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;color:${cat.color};font-size:16px;">${bmiR}</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text-light);line-height:1.7;">${cat.advice}</div>
+  `;
+ 
+  updateHomeStats();
+}
+ 
+function getCategory(bmi) {
+  if (bmi < 18.5) return { name: 'Kekurangan Berat Badan', icon: '💙', color: '#5B9BD5', box: 'blue', desc: 'Berat badan di bawah normal', advice: 'Tingkatkan asupan kalori dengan makanan bergizi. Konsultasikan dengan dokter atau ahli gizi untuk program penambahan berat badan yang sehat.' };
+  if (bmi < 25) return { name: 'Berat Badan Normal', icon: '✅', color: '#4CAF8A', box: 'green', desc: 'Berat badan dalam rentang ideal', advice: 'Selamat! Pertahankan pola makan sehat dan aktivitas fisik rutin untuk menjaga berat badan ideal.' };
+  if (bmi < 30) return { name: 'Kelebihan Berat Badan', icon: '⚠️', color: '#F4A83A', box: 'orange', desc: 'Berat badan melebihi normal', advice: 'Kurangi konsumsi makanan tinggi kalori dan tingkatkan aktivitas fisik. Konsultasikan dengan tenaga kesehatan untuk panduan lebih lanjut.' };
+  return { name: 'Obesitas', icon: '🔴', color: '#E05A5A', box: 'red', desc: 'Berat badan jauh melebihi normal', advice: 'Segera konsultasikan dengan dokter. Perubahan gaya hidup signifikan diperlukan: diet sehat, olahraga teratur, dan pemantauan kesehatan rutin.' };
+}
+ 
+function getBadgeClass(cat) {
+  if (cat.includes('Normal')) return 'badge-normal';
+  if (cat.includes('Kurang') || cat.includes('Kekurangan')) return 'badge-underweight';
+  if (cat.includes('Kelebihan')) return 'badge-overweight';
+  return 'badge-obese';
+}
+ 
+function buildGauge(bmi, cat) {
+  const pct = Math.min(Math.max((bmi - 10) / 30, 0), 1);
+  const angle = -130 + pct * 260;
+  const r = 80, cx = 100, cy = 95;
+  const toRad = d => d * Math.PI / 180;
+  const needle = (deg) => {
+    const r2 = toRad(deg - 90);
+    return { x: cx + 70 * Math.cos(r2), y: cy + 70 * Math.sin(r2) };
+  };
+  const n = needle(angle);
+ 
+  return `
+    <svg class="gauge-svg" viewBox="0 0 200 110">
+      <path d="M 30 95 A 70 70 0 0 1 170 95" stroke="#5B9BD5" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M 65 40 A 70 70 0 0 1 170 95" stroke="#4CAF8A" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M 120 25 A 70 70 0 0 1 165 60" stroke="#F4A83A" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M 155 55 A 70 70 0 0 1 170 95" stroke="#E05A5A" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="${cat.color}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="6" fill="${cat.color}"/>
+    </svg>
+    <div class="bmi-value-display" style="color:${cat.color}">${bmi}</div>
+    <span class="bmi-category-badge" style="background:${cat.color}22;color:${cat.color}">${cat.name}</span>
+  `;
+}
+ 
+// ===== SAVE HISTORY =====
+function saveHistory() {
+  if (!lastCalcResult) return;
+  const data = getData();
+  if (!data.history[currentUser.email]) data.history[currentUser.email] = [];
+  data.history[currentUser.email].unshift({ ...lastCalcResult, id: Date.now() });
+  if (data.history[currentUser.email].length > 30) data.history[currentUser.email].pop();
+  saveData(data);
+  showToast('✅ Hasil berhasil disimpan!', 'success');
+  updateHomeStats();
+}
+ 
+function getUserHistory() {
+  const data = getData();
+  return (data.history[currentUser.email] || []);
+}
+ 
+// ===== HOME STATS =====
+function updateHomeStats() {
+  const hist = getUserHistory();
+  if (hist.length > 0) {
+    const last = hist[0];
+    document.getElementById('lastBmiVal').textContent = last.bmi;
+    document.getElementById('totalCheckVal').textContent = hist.length;
+    document.getElementById('statusVal').textContent = last.category.split(' ')[0];
+    const h = last.height / 100;
+    document.getElementById('idealWeightVal').textContent = Math.round(21.7 * h * h * 10) / 10;
+  } else {
+    document.getElementById('totalCheckVal').textContent = hist.length;
+  }
+}
+ 
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const hist = getUserHistory();
+  document.getElementById('dashCount').textContent = hist.length;
+ 
+  if (hist.length > 0) {
+    const last = hist[0];
+    document.getElementById('dashBmi').textContent = last.bmi;
+    document.getElementById('dashHeight').textContent = last.height;
+    document.getElementById('dashWeight').textContent = last.weight;
+ 
+    const cat = getCategory(last.bmi);
+    document.getElementById('dashGauge').innerHTML = buildGauge(last.bmi, cat);
+  }
+ 
+  // trend chart
+  if (hist.length >= 2) {
+    const recent = hist.slice(0, 7).reverse();
+    const max = Math.max(...recent.map(h => h.bmi));
+    const min = Math.min(...recent.map(h => h.bmi));
+    const range = max - min || 1;
+ 
+    const bars = recent.map(h => {
+      const pct = ((h.bmi - min) / range * 70 + 20);
+      const cat = getCategory(h.bmi);
+      return `<div class="chart-bar-wrap">
+        <div class="chart-bar-val">${h.bmi}</div>
+        <div class="chart-bar" style="height:${pct}px;background:${cat.color};" title="IMT: ${h.bmi}"></div>
+        <div class="chart-label">${h.date ? h.date.split(' ').slice(0,2).join(' ') : '—'}</div>
+      </div>`;
+    }).join('');
+ 
+    document.getElementById('trendChart').innerHTML = `<div class="chart-bars">${bars}</div>`;
+  }
+ 
+  // recent history table
+  if (hist.length > 0) {
+    const rows = hist.slice(0, 5).map(h => `
+      <tr>
+        <td>${h.date}</td>
+        <td>${h.height} cm</td>
+        <td>${h.weight} kg</td>
+        <td><strong>${h.bmi}</strong></td>
+        <td><span class="badge ${getBadgeClass(h.category)}">${h.category.split(' ').slice(-1)[0]}</span></td>
+      </tr>
+    `).join('');
+    document.getElementById('dashHistory').innerHTML = `
+      <div class="table-responsive">
+        <table class="history-table">
+          <thead><tr><th>Tanggal</th><th>Tinggi</th><th>Berat</th><th>IMT</th><th>Status</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+}
+ 
+// ===== HISTORY PAGE =====
+function renderHistory() {
+  const hist = getUserHistory();
+ 
+  // progress chart
+  if (hist.length >= 2) {
+    const recent = hist.slice(0, 8).reverse();
+    const max = Math.max(...recent.map(h => h.bmi));
+    const min = Math.min(...recent.map(h => h.bmi));
+    const range = max - min || 1;
+ 
+    const bars = recent.map(h => {
+      const pct = ((h.bmi - min) / range * 100 + 30);
+      const cat = getCategory(h.bmi);
+      return `<div class="chart-bar-wrap">
+        <div class="chart-bar-val">${h.bmi}</div>
+        <div class="chart-bar" style="height:${pct}px;background:${cat.color};"></div>
+        <div class="chart-label">${h.date ? h.date.split(' ').slice(0,2).join(' ') : '—'}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('progressChart').innerHTML = `
+      <div style="padding:0 8px;">
+        <div class="chart-bars" style="height:180px;">${bars}</div>
+      </div>
+      <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:12px;color:var(--text-light);">
+        <span>Min: <strong>${min}</strong></span>
+        <span>Max: <strong>${max}</strong></span>
+        <span>Terkini: <strong>${hist[0].bmi}</strong></span>
+      </div>`;
+  }
+ 
+  // full table
+  if (hist.length === 0) {
+    document.getElementById('historyTable').innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>Belum ada riwayat pengecekan.</p></div>`;
+    return;
+  }
+  const rows = hist.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td>${h.gender === 'male' ? '👨' : '👩'} ${h.gender === 'male' ? 'L' : 'P'}</td>
+      <td>${h.age} th</td>
+      <td>${h.height} cm</td>
+      <td>${h.weight} kg</td>
+      <td><strong style="color:${getCategory(h.bmi).color}">${h.bmi}</strong></td>
+      <td><span class="badge ${getBadgeClass(h.category)}">${h.category}</span></td>
+    </tr>
+  `).join('');
+  document.getElementById('historyTable').innerHTML = `
+    <table class="history-table">
+      <thead><tr><th>Tanggal</th><th>JK</th><th>Usia</th><th>Tinggi</th><th>Berat</th><th>IMT</th><th>Status</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+ 
+function clearHistory() {
+  if (!confirm('Yakin hapus semua riwayat?')) return;
+  const data = getData();
+  data.history[currentUser.email] = [];
+  saveData(data);
+  renderHistory();
+  updateHomeStats();
+  showToast('🗑️ Riwayat berhasil dihapus.', '');
+}
+ 
+// ===== EDUKASI =====
+const eduContent = [
+  {
+    title: 'Apa itu IMT (Indeks Massa Tubuh)?',
+    icon: '🤔',
+    content: `
+      <div class="card">
+        <div class="info-box blue"><span class="info-box-icon">📌</span><div class="info-box-text"><strong>Definisi IMT</strong><br>Indeks Massa Tubuh (IMT) atau Body Mass Index (BMI) adalah ukuran yang digunakan untuk menilai apakah berat badan seseorang proporsional dengan tinggi badannya.</div></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin:16px 0 10px;">📐 Rumus Perhitungan</h3>
+        <div style="text-align:center;background:var(--primary-pale);border-radius:12px;padding:20px;margin-bottom:16px;">
+          <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--primary-dark);">IMT = Berat (kg) ÷ Tinggi² (m)</div>
+          <div style="font-size:13px;color:var(--text-light);margin-top:8px;">Contoh: BB 60 kg, TB 165 cm → 60 ÷ (1.65)² = <strong>22.0</strong></div>
+        </div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:10px;">✅ Manfaat IMT</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Skrining awal risiko penyakit terkait berat badan</li>
+          <li><span class="tip-dot"></span>Memantau perubahan berat badan secara berkala</li>
+          <li><span class="tip-dot"></span>Membantu tenaga kesehatan dalam penilaian gizi</li>
+          <li><span class="tip-dot"></span>Motivasi untuk menjaga pola hidup sehat</li>
+        </ul>
+        <div class="info-box orange" style="margin-top:16px;"><span class="info-box-icon">⚠️</span><div class="info-box-text"><strong>Catatan:</strong> IMT adalah alat skrining, bukan alat diagnostik. Konsultasikan hasil dengan tenaga kesehatan.</div></div>
+      </div>`
+  },
+  {
+    title: 'Kategori IMT & Artinya',
+    icon: '📊',
+    content: `
+      <div class="card">
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:16px;">Tabel Kategori IMT (WHO/Asia Pasifik)</h3>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead><tr><th>Kategori</th><th>IMT</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td>💙 Kurus berat</td><td>&lt; 17.0</td><td>Kekurangan berat badan tingkat berat</td></tr>
+              <tr><td>🔵 Kurus ringan</td><td>17.0 – 18.4</td><td>Kekurangan berat badan tingkat ringan</td></tr>
+              <tr><td>✅ Normal</td><td>18.5 – 24.9</td><td>Berat badan ideal</td></tr>
+              <tr><td>⚠️ Gemuk/Overweight</td><td>25.0 – 29.9</td><td>Kelebihan berat badan</td></tr>
+              <tr><td>🔴 Obesitas I</td><td>30.0 – 34.9</td><td>Obesitas tingkat I</td></tr>
+              <tr><td>🔴 Obesitas II</td><td>≥ 35.0</td><td>Obesitas tingkat II</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bmi-scale" style="margin-top:20px;">
+          <div class="scale-seg" style="background:#5B9BD5;"></div>
+          <div class="scale-seg" style="background:#4CAF8A;"></div>
+          <div class="scale-seg" style="background:#F4A83A;"></div>
+          <div class="scale-seg" style="background:#E05A5A;"></div>
+        </div>
+        <div class="scale-labels"><span>Kurus</span><span>Normal</span><span>Gemuk</span><span>Obesitas</span></div>
+        <div class="info-box blue" style="margin-top:16px;"><span class="info-box-icon">🌏</span><div class="info-box-text">Untuk populasi Asia, batas normal yang direkomendasikan lebih rendah dibanding standar WHO global, karena risiko penyakit metabolik lebih tinggi pada IMT yang lebih rendah.</div></div>
+      </div>`
+  },
+  {
+    title: 'Risiko Kesehatan Terkait IMT',
+    icon: '⚠️',
+    content: `
+      <div class="card">
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">⬇️ Risiko Berat Badan Kurang</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot" style="background:#5B9BD5;"></span>Malnutrisi dan kekurangan vitamin/mineral penting</li>
+          <li><span class="tip-dot" style="background:#5B9BD5;"></span>Sistem imun melemah, mudah terkena infeksi</li>
+          <li><span class="tip-dot" style="background:#5B9BD5;"></span>Osteoporosis dan kelemahan otot</li>
+          <li><span class="tip-dot" style="background:#5B9BD5;"></span>Anemia akibat kekurangan zat besi</li>
+        </ul>
+        <div class="divider"></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">⬆️ Risiko Berat Badan Lebih / Obesitas</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Diabetes tipe 2 dan resistensi insulin</li>
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Hipertensi (tekanan darah tinggi)</li>
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Penyakit jantung koroner dan stroke</li>
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Sleep apnea dan gangguan pernapasan</li>
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Masalah sendi (osteoarthritis)</li>
+          <li><span class="tip-dot" style="background:#E05A5A;"></span>Risiko beberapa jenis kanker meningkat</li>
+        </ul>
+        <div class="info-box green" style="margin-top:16px;"><span class="info-box-icon">💚</span><div class="info-box-text">Menjaga IMT dalam rentang normal secara signifikan mengurangi risiko semua penyakit di atas. Pemeriksaan rutin sangat dianjurkan!</div></div>
+      </div>`
+  },
+  {
+    title: 'Tips Menjaga Berat Badan Ideal',
+    icon: '💪',
+    content: `
+      <div class="card">
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">🍽️ Pola Makan Sehat</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Terapkan prinsip "Isi Piringku": ½ sayur-buah, ¼ lauk protein, ¼ karbohidrat kompleks</li>
+          <li><span class="tip-dot"></span>Kurangi makanan ultra-proses, gorengan, dan minuman manis</li>
+          <li><span class="tip-dot"></span>Makan secara teratur 3x sehari dengan porsi sesuai kebutuhan</li>
+          <li><span class="tip-dot"></span>Perhatikan ukuran porsi dan jangan makan berlebih</li>
+        </ul>
+        <div class="divider"></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">🏃 Aktivitas Fisik</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Minimal 150 menit aktivitas fisik sedang per minggu (WHO)</li>
+          <li><span class="tip-dot"></span>Pilih olahraga yang disukai: jalan kaki, bersepeda, renang, senam</li>
+          <li><span class="tip-dot"></span>Kurangi waktu duduk terlalu lama (setiap 1 jam, bergeraklah)</li>
+          <li><span class="tip-dot"></span>Gabungkan latihan kardio dan kekuatan otot</li>
+        </ul>
+        <div class="divider"></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;">😴 Gaya Hidup Seimbang</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Tidur cukup 7-9 jam per malam</li>
+          <li><span class="tip-dot"></span>Kelola stres dengan baik (meditasi, hobi, sosial)</li>
+          <li><span class="tip-dot"></span>Minum air putih 8 gelas/hari</li>
+          <li><span class="tip-dot"></span>Hindari alkohol dan rokok</li>
+        </ul>
+      </div>`
+  },
+  {
+    title: 'Gizi & Nutrisi Seimbang',
+    icon: '🍎',
+    content: `
+      <div class="card">
+        <div class="info-box blue"><span class="info-box-icon">🍽️</span><div class="info-box-text"><strong>Pedoman Gizi Seimbang</strong> menggantikan "4 sehat 5 sempurna" untuk panduan makan yang lebih komprehensif.</div></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin:14px 0 10px;">Kelompok Zat Gizi</h3>
+        <div style="display:grid;gap:10px;">
+          <div style="padding:12px;background:var(--primary-pale);border-radius:10px;"><strong>🌾 Karbohidrat (45-65% kalori)</strong><br><span style="font-size:13px;color:var(--text-light);">Nasi, roti gandum, oat, kentang, jagung</span></div>
+          <div style="padding:12px;background:#F0FBF6;border-radius:10px;"><strong>🥩 Protein (10-35% kalori)</strong><br><span style="font-size:13px;color:var(--text-light);">Ikan, ayam, telur, tahu, tempe, kacang-kacangan</span></div>
+          <div style="padding:12px;background:#FFF9F0;border-radius:10px;"><strong>🥑 Lemak Sehat (20-35% kalori)</strong><br><span style="font-size:13px;color:var(--text-light);">Alpukat, kacang, minyak zaitun, ikan berlemak</span></div>
+          <div style="padding:12px;background:#F8F0FF;border-radius:10px;"><strong>🥦 Serat (25-38 gram/hari)</strong><br><span style="font-size:13px;color:var(--text-light);">Sayuran, buah-buahan, biji-bijian, kacang-kacangan</span></div>
+        </div>
+        <div class="info-box green" style="margin-top:16px;"><span class="info-box-icon">💧</span><div class="info-box-text"><strong>Hidrasi</strong>: Minum 8 gelas (2 liter) air per hari. Air membantu metabolisme, mengontrol nafsu makan, dan menjaga fungsi organ.</div></div>
+      </div>`
+  },
+  {
+    title: 'IMT pada Anak dan Remaja',
+    icon: '👶',
+    content: `
+      <div class="card">
+        <div class="info-box orange"><span class="info-box-icon">⚠️</span><div class="info-box-text"><strong>Penting!</strong> Interpretasi IMT anak berbeda dengan dewasa. IMT anak dinilai berdasarkan persentil usia dan jenis kelamin, bukan angka mutlak.</div></div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin:14px 0 10px;">📊 Kategori IMT Anak (Persentil)</h3>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead><tr><th>Persentil</th><th>Kategori</th></tr></thead>
+            <tbody>
+              <tr><td>&lt; Persentil 5</td><td>💙 Kurus (Underweight)</td></tr>
+              <tr><td>5 – 84</td><td>✅ Normal</td></tr>
+              <tr><td>85 – 94</td><td>⚠️ Risiko Overweight</td></tr>
+              <tr><td>≥ Persentil 95</td><td>🔴 Obesitas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;margin:14px 0 10px;">👨‍👩‍👧 Tips untuk Orang Tua</h3>
+        <ul class="tip-list">
+          <li><span class="tip-dot"></span>Pantau tumbuh kembang anak secara rutin ke posyandu/puskesmas</li>
+          <li><span class="tip-dot"></span>Berikan contoh pola makan sehat dalam keluarga</li>
+          <li><span class="tip-dot"></span>Batasi screen time dan dorong aktivitas outdoor</li>
+          <li><span class="tip-dot"></span>Jangan gunakan makanan sebagai hadiah atau hukuman</li>
+          <li><span class="tip-dot"></span>Konsultasikan ke dokter anak jika ada kekhawatiran</li>
+        </ul>
+      </div>`
+  }
+];
+ 
+function showEdu(idx) {
+  const e = eduContent[idx];
+  document.getElementById('eduList').style.display = 'none';
+  document.getElementById('eduDetail').style.display = 'block';
+  document.getElementById('eduDetailContent').innerHTML = `
+    <div class="page-header"><h1>${e.icon} ${e.title}</h1></div>
+    ${e.content}
+  `;
+  window.scrollTo(0, 0);
+}
+function hideEdu() {
+  document.getElementById('eduList').style.display = 'block';
+  document.getElementById('eduDetail').style.display = 'none';
+}
+ 
+// ===== TOAST =====
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+ 
+// ===== KEYBOARD ENTER =====
+document.getElementById('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('regPassword2').addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+</script>
+</body>
+</html>
